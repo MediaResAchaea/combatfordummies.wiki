@@ -202,7 +202,7 @@ The appropriate usage of restoration salves, both in terms of pre-applying and w
 
 Let’s get started on building our first offense. I use a rough boilerplate template for all of my offenses, which I’m going to walk through. Then we’ll talk through the supporting functions that you’ll use in your offensive script.
 
-```function runeDwcAttack(lmb, strat)
+```lua function runeDwcAttack(lmb, strat)
 
 preparePrepend()
 
@@ -290,7 +290,7 @@ end
 send("alias set pk " ..prepend..attackType..target.." "..lmb.." "..venomType..engage..tert, false)
 
 return queue..'pk'  
-end```
+end
 
 **Queueing**
 
