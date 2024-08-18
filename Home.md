@@ -200,9 +200,10 @@ The appropriate usage of restoration salves, both in terms of pre-applying and w
 
 **Building an offense**
 
-Let’s get started on building our first offense. I use a rough boilerplate template for all of my offenses, which I’m going to walk through. Then we’ll talk through the supporting functions that you’ll use in your offensive script.
+Let’s get started on building our first offense. I use a rough boilerplate template for all of my offenses, which I’m going to walk through. Then we’ll talk through the supporting functions that you’ll use in your offensive script. The full script is available [here](https://gist.github.com/MediaResAchaea/7f3044340d957058d476154721e81846).
 
-```lua function runeDwcAttack(lmb, strat)
+```lua
+function runeDwcAttack(lmb, strat)
 
 preparePrepend()
 
@@ -230,8 +231,8 @@ venomOne = affConversion[venomOne]
 venomTwo = affConversion[venomTwo]
 
 if route == 'preset' then  
-	attackType = 'dsl '  
-	venomType = venomOne.. ' ' ..venomTwo  
+   attackType = 'dsl '  
+   venomType = venomOne.. ' ' ..venomTwo  
 end
 
 -- Undercut if limbs are fucked  
@@ -239,39 +240,39 @@ if (lmb == 'left leg' or lmb == 'right leg') then
 
   if (isPrepped(lmb, underDam) or lb[target].hits[lmb] >= 90) -- Undercut always breaks over 90 per classlead  
   and lb[target].hits[lmb] <= 100 and affs.prone == 0 then  
-      
-	attackType = 'undercut '  
-	venomType = ''  
-	prepend = string.gsub(prepend, "scimitar570168", "battleaxe43463")  
-	Legacy.bigEcho("UNDERCUTTING!", "blue")  
-	timeframe('undercut',0,4)
+  
+   attackType = 'undercut '  
+   venomType = ''  
+   prepend = string.gsub(prepend, "scimitar570168", "battleaxe43463")  
+   Legacy.bigEcho("UNDERCUTTING!", "blue")  
+   timeframe('undercut',0,4)
 
   elseif affs.prone == 100  
   and isPrepped(lmb, dslDam) and not isPrepped(lmb, jabDam) then  
-	attackType = 'dsl '  
-	if enClass == 'Monk' or enClass == 'Tekura' or enClass == 'Shikudo' then  
-  	venomType = 'epteth epteth'  
-	end  
-	undercut = false  
+   attackType = 'dsl '  
+   if enClass == 'Monk' or enClass == 'Tekura' or enClass == 'Shikudo' then  
+   venomType = 'epteth epteth'  
+   end  
+   undercut = false  
    
   elseif affs.prone == 0 and isPrepped(lmb, dslDam) and not isPrepped(lmb, jabDam) then  
-	attackType = 'jab '  
-	venomType = venomOne
+   attackType = 'jab '  
+   venomType = venomOne
 
 end  
 end
 
 -- Don't worry about routes if they're prone  
 if affstrack.impale == 'Me' then  
-	attackType = 'disembowel '  
-	lmb = ''  
-	venomType = ''  
+   attackType = 'disembowel '  
+   lmb = ''  
+   venomType = ''  
 elseif route == 'impale' then  
-	attackType = 'impale '  
-	lmb = ''  
-	venomType = ''  
-	tert = sep..'intimidate ' ..target  
-	Legacy.bigEcho("F FOR FURY", "green", "red")  
+   attackType = 'impale '  
+   lmb = ''  
+   venomType = ''  
+   tert = sep..'intimidate ' ..target  
+   Legacy.bigEcho("F FOR FURY", "green", "red")  
 end
 
 if route == 'bisect' then  
@@ -282,8 +283,8 @@ if route == 'bisect' then
 end
 
 if ak.defs.shield or ak.defs.rebounding then  
-	attackType = 'razeslash '  
-	venomType = venomOne	   
+   attackType = 'razeslash '  
+   venomType = venomOne
 end
 
 -- Create attack!  
@@ -291,6 +292,7 @@ send("alias set pk " ..prepend..attackType..target.." "..lmb.." "..venomType..en
 
 return queue..'pk'  
 end
+```
 
 **Queueing**
 
